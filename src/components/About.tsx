@@ -58,18 +58,6 @@ const About: React.FC = () => {
                 backend systems.
               </p>
 
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                specialize in building full-stack applications using modern
-                technologies like React.js, React Native, TypeScript, Tailwind
-                CSS, and Django. I’m passionate about writing clean,
-                maintainable code and staying current with industry best
-                practices and emerging trends. Whether it’s crafting sleek user
-                interfaces or developing scalable backend APIs, I enjoy building
-                solutions that are both functional and elegant. When I’m not
-                coding, you’ll find me exploring new tools, contributing to
-                open-source projects, or diving deeper into design and
-                architecture principles.
-              </p>
 
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                 My goal is to bridge the gap between design and development-creating digital experiences that are not only visually appealing but also performant, scalable, and user-friendly across web and mobile platforms.

@@ -8,12 +8,12 @@ const Skills: React.FC = () => {
   const technicalSkills = [
     { name: 'HTML/CSS', level: 95, color: 'from-orange-500 to-red-500' },
     { name: 'JavaScript', level: 90, color: 'from-yellow-500 to-orange-500' },
-    { name: 'React.js', level: 88, color: 'from-blue-500 to-cyan-500' },
-    { name: 'TypeScript', level: 85, color: 'from-blue-600 to-blue-800' },
-    { name: 'Tailwind CSS', level: 92, color: 'from-teal-500 to-green-500' },
-    { name: 'Git/GitHub', level: 87, color: 'from-gray-600 to-gray-800' },
-    { name: 'Responsive Design', level: 93, color: 'from-purple-500 to-pink-500' },
-    { name: 'Node.js', level: 75, color: 'from-green-600 to-green-800' }
+    { name: 'React.js', level: 75, color: 'from-blue-500 to-cyan-500' },
+    { name: 'TypeScript', level: 73, color: 'from-blue-600 to-blue-800' },
+    { name: 'Django', level: 70, color: 'from-teal-500 to-green-500' },
+    { name: 'Git/GitHub', level: 75, color: 'from-gray-600 to-gray-800' },
+    { name: 'SQL/Databases', level: 80, color: 'from-purple-500 to-pink-500' },
+    { name: 'Node.js', level: 60, color: 'from-green-600 to-green-800' }
   ];
 
   const softSkills = [
@@ -119,7 +119,7 @@ const Skills: React.FC = () => {
             Technologies I Work With
           </h3>
           <div className="flex flex-wrap justify-center gap-8">
-            {['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Tailwind', 'Git', 'Django'].map((tech, index) => (
+            {['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Git', 'Django'].map((tech, index) => (
               <div
                 key={tech}
                 className={`p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-110 ${

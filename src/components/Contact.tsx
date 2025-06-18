@@ -150,7 +150,7 @@ const Contact: React.FC = () => {
             {/* Social Links */}
             <div className="space-y-6">
               <a
-                href="https://github.com"
+                href="https://github.com/aarya-ghimire"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center space-x-4 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group"
