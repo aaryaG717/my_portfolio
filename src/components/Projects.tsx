@@ -151,7 +151,7 @@ const Projects: React.FC = () => {
         {/* View More Button */}
         <div className="text-center mt-12">
           <a
-            href="https://github.com"
+            href="https://github.com/aarya-ghimire"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-8 py-4 border-2 border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition-all duration-300"

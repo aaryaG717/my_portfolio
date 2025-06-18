@@ -57,6 +57,13 @@ const Resume: React.FC = () => {
                   <p className="text-gray-600 dark:text-gray-400">Suryodaya English School</p>
                   <p className="text-sm text-gray-500 dark:text-gray-500">2020 - 2023</p>
                 </div>
+                <div className="border-l-4 border-green-500 pl-4">
+                  <h4 className="font-semibold text-gray-900 dark:text-white">
+                    Secondary Level
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-400">Dreamland English School</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">2019 - 2020</p>
+                </div>
               </div>
             </div>
 

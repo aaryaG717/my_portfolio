@@ -1,8 +1,13 @@
-
-import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Calendar, Award, ExternalLink } from 'lucide-react';
+import React from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Calendar, Award, ExternalLink } from "lucide-react";
 
 interface Certificate {
   id: number;
@@ -20,48 +25,89 @@ const Certificates: React.FC = () => {
   const certificates: Certificate[] = [
     {
       id: 1,
-      title: "React Developer Certification",
-      issuer: "Meta",
+      title: "JavaScript Workshop Certificate",
+      issuer: "Code IT",
       date: "2024",
-      description: "Advanced React concepts including hooks, context, and performance optimization",
-      skills: ["React", "JavaScript", "Hooks", "Context API"],
-      certificateUrl: "https://example.com/certificate1",
-      imageUrl: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=300&fit=crop"
+      description:
+        "Comprehensive workshop focused on core JavaScript concepts including ES6+, DOM manipulation, asynchronous programming, and real-world problem-solving techniques.",
+      skills: [
+        "JavaScript",
+        "ES6+",
+        "DOM Manipulation",
+        "Async/Await",
+        "Problem Solving",
+      ],
+      certificateUrl:
+        "https://drive.google.com/file/d/1Kq4eZx0eWpMSicgaWkqIWFuLsW3lGHn8/view?usp=sharing",
+      imageUrl: "/JS Certificate PNG.png",
     },
     {
       id: 2,
-      title: "JavaScript Algorithms and Data Structures",
-      issuer: "freeCodeCamp",
-      date: "2023",
-      description: "Comprehensive course covering ES6, regular expressions, debugging, and data structures",
-      skills: ["JavaScript", "ES6", "Algorithms", "Data Structures"],
-      certificateUrl: "https://example.com/certificate2",
-      imageUrl: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=300&fit=crop"
+      title: "Django Certificate",
+      issuer: "Udemy",
+      date: "2024",
+      description:
+        "In-depth course covering Django fundamentals, including models, views, templates, authentication, REST API development, and deployment practices.",
+      skills: [
+        "Django",
+        "Python",
+        "Django REST Framework",
+        "CRUD Operations",
+        "Authentication",
+        "API Development",
+      ],
+      certificateUrl:
+        "https://drive.google.com/file/d/1KMjsi65_QBPveyjLOBI4rWGttBxwiZQo/view?usp=sharing",
+      imageUrl: "/Django Certificate PNG.png",
     },
     {
       id: 3,
-      title: "Responsive Web Design",
-      issuer: "freeCodeCamp",
-      date: "2023",
-      description: "HTML5, CSS3, Flexbox, CSS Grid, and responsive design principles",
-      skills: ["HTML5", "CSS3", "Flexbox", "CSS Grid", "Responsive Design"],
-      certificateUrl: "https://example.com/certificate3",
-      imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop"
+      title: "AWS Academy Data Engineering",
+      issuer: "AWS",
+      date: "2024",
+      description:
+        "Comprehensive program covering core data engineering concepts including data ingestion, storage, transformation, and analysis using AWS services such as S3, Glue, Redshift, and Athena.",
+      skills: [
+        "AWS S3",
+        "AWS Glue",
+        "AWS Redshift",
+        "ETL Pipelines",
+        "Data Lake",
+        "Athena",
+        "Data Transformation",
+        "Cloud Data Engineering",
+      ],
+      certificateUrl:
+        "https://www.credly.com/badges/ff3f5c6a-72d6-4d3b-ab6a-154467cf3f53/print",
+      imageUrl: "/Data Engineering.png",
     },
     {
       id: 4,
-      title: "Git & GitHub Mastery",
-      issuer: "Udemy",
-      date: "2023",
-      description: "Version control, branching strategies, and collaborative development workflows",
-      skills: ["Git", "GitHub", "Version Control", "Collaboration"],
-      certificateUrl: "https://example.com/certificate4",
-      imageUrl: "https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=400&h=300&fit=crop"
-    }
+      title: "AWS Academy Cloud Foundations",
+      issuer: "AWS",
+      date: "2024",
+      description:
+        "Foundational course introducing core AWS cloud concepts including global infrastructure, cloud architecture, security, networking, compute, storage, databases, and pricing models.",
+      skills: [
+        "AWS Cloud Concepts",
+        "Compute & Storage",
+        "Networking",
+        "Security & IAM",
+        "Cloud Architecture",
+        "Databases",
+        "AWS Global Infrastructure",
+      ],
+      certificateUrl:
+        "https://www.credly.com/badges/61245e91-6bfa-47df-9456-dd72965c518c/print",
+      imageUrl: "/Cloud Foundation.png",
+    },
   ];
 
   return (
-    <section id="certificates" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-800">
+    <section
+      id="certificates"
+      className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-800"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Section Header - Easy to edit */}
         <div className="text-center mb-16">
@@ -69,14 +115,18 @@ const Certificates: React.FC = () => {
             Certificates
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Professional certifications and achievements that validate my expertise in frontend development
+            Professional certifications and achievements that validate my
+            expertise in frontend development
           </p>
         </div>
 
         {/* Certificates Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
           {certificates.map((certificate) => (
-            <Card key={certificate.id} className="group hover:shadow-xl transition-all duration-300 hover:scale-105 bg-white dark:bg-gray-900 border-0 shadow-lg">
+            <Card
+              key={certificate.id}
+              className="group hover:shadow-xl transition-all duration-300 hover:scale-105 bg-white dark:bg-gray-900 border-0 shadow-lg"
+            >
               {/* Certificate Image */}
               {certificate.imageUrl && (
                 <div className="aspect-video w-full overflow-hidden rounded-t-lg">
@@ -87,7 +137,7 @@ const Certificates: React.FC = () => {
                   />
                 </div>
               )}
-              
+
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
@@ -113,9 +163,9 @@ const Certificates: React.FC = () => {
                 {/* Skills Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {certificate.skills.map((skill, index) => (
-                    <Badge 
-                      key={index} 
-                      variant="secondary" 
+                    <Badge
+                      key={index}
+                      variant="secondary"
                       className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800"
                     >
                       {skill}
@@ -146,7 +196,10 @@ const Certificates: React.FC = () => {
         {/* Call to Action - Easy to edit */}
         <div className="text-center mt-16">
           <div className="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-700 rounded-full">
-            <Award className="text-blue-600 dark:text-blue-400 mr-2" size={20} />
+            <Award
+              className="text-blue-600 dark:text-blue-400 mr-2"
+              size={20}
+            />
             <span className="text-gray-700 dark:text-gray-300 font-medium">
               Continuously learning and expanding my skillset
             </span>
