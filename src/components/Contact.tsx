@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Github, Linkedin, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail  } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const Contact: React.FC = () => {
@@ -180,15 +180,15 @@ const Contact: React.FC = () => {
               </a>
 
               <a
-                href="mailto:aarya@example.com"
+                href="mailto:aaryaghimire36@gmail.com"
                 className="flex items-center space-x-4 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group"
               >
                 <div className="p-3 bg-green-600 rounded-lg group-hover:bg-green-700 transition-colors duration-300">
-                  <Phone className="text-white" size={24} />
+                  <Mail  className="text-white" size={24} />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 dark:text-white">Email</h4>
-                  <p className="text-gray-600 dark:text-gray-400">aarya@example.com</p>
+                  <p className="text-gray-600 dark:text-gray-400">aaryaghimire36@gmail.com</p>
                 </div>
               </a>
             </div>

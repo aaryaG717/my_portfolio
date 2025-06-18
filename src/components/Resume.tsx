@@ -45,17 +45,17 @@ const Resume: React.FC = () => {
               <div className="space-y-4">
                 <div className="border-l-4 border-blue-500 pl-4">
                   <h4 className="font-semibold text-gray-900 dark:text-white">
-                    Bachelor of Computer Science
+                    BSc (Hons) Computing
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-400">University Name</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500">2020 - 2024</p>
+                  <p className="text-gray-600 dark:text-gray-400">London Metropolitian University</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">2023 - Present</p>
                 </div>
                 <div className="border-l-4 border-purple-500 pl-4">
                   <h4 className="font-semibold text-gray-900 dark:text-white">
-                    Frontend Development Certification
+                    High School
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-400">FreeCodeCamp</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500">2023</p>
+                  <p className="text-gray-600 dark:text-gray-400">Suryodaya English School</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">2020 - 2023</p>
                 </div>
               </div>
             </div>

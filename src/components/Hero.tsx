@@ -1,24 +1,26 @@
-
-import React from 'react';
-import { Github, Linkedin } from 'lucide-react';
+import React from "react";
+import { Github, Linkedin } from "lucide-react";
 
 const Hero: React.FC = () => {
   const scrollToProjects = () => {
-    const element = document.getElementById('projects');
+    const element = document.getElementById("projects");
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   const scrollToContact = () => {
-    const element = document.getElementById('contact');
+    const element = document.getElementById("contact");
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center pt-16 px-4 sm:px-6 lg:px-8">
+    <section
+      id="home"
+      className="min-h-screen flex items-center justify-center pt-16 px-4 sm:px-6 lg:px-8"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
           {/* Profile Picture */}
@@ -41,16 +43,17 @@ const Hero: React.FC = () => {
 
           {/* Name and Title */}
           <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent animate-fade-in">
-            Aarya Ghiimre
+            Aarya Ghimire
           </h1>
-          
+
           <h2 className="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 mb-6 animate-fade-in animation-delay-200">
-            Frontend Developer
+            Fullstack Developer
           </h2>
 
           {/* Description */}
           <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed animate-fade-in animation-delay-400">
-            Turning designs into responsive, functional, and elegant web experiences.
+            Turning ideas into responsive, functional, and scalable web/mobile
+            applications-frontend to backend.{" "}
           </p>
 
           {/* CTA Buttons */}
@@ -72,7 +75,7 @@ const Hero: React.FC = () => {
           {/* Social Links */}
           <div className="flex justify-center space-x-6 animate-fade-in animation-delay-800">
             <a
-              href="https://github.com"
+              href="https://github.com/aarya-ghimire"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"

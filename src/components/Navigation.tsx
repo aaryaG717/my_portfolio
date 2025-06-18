@@ -17,8 +17,8 @@ const Navigation: React.FC<NavigationProps> = ({ isDarkMode, toggleTheme }) => {
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'certificates', label: 'Certificates' },
+    { id: 'resume', label: 'Resume' },
     { id: 'contact', label: 'Contact' },
-    { id: 'resume', label: 'Resume' }
   ];
 
   useEffect(() => {

@@ -119,7 +119,7 @@ const Skills: React.FC = () => {
             Technologies I Work With
           </h3>
           <div className="flex flex-wrap justify-center gap-8">
-            {['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Tailwind', 'Git', 'Node.js'].map((tech, index) => (
+            {['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Tailwind', 'Git', 'Django'].map((tech, index) => (
               <div
                 key={tech}
                 className={`p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-110 ${
