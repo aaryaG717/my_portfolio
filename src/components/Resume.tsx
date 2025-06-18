@@ -4,11 +4,13 @@ import { FileText } from 'lucide-react';
 
 const Resume: React.FC = () => {
   const handleDownload = () => {
-    // This would typically trigger a download of your actual resume PDF
-    console.log('Downloading resume...');
-    // For demo purposes, we'll just show an alert
-    alert('Resume download would start here. Please add your actual resume PDF to the public folder.');
-  };
+  const link = document.createElement('a');
+  link.href = '/Aarya Ghimire CV.pdf'; 
+  link.download = 'Aarya_Ghimire_CV.pdf'; 
+  link.click();
+};
+
+
 
   return (
     <section id="resume" className="py-20 px-4 sm:px-6 lg:px-8">

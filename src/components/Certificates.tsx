@@ -116,7 +116,7 @@ const Certificates: React.FC = () => {
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Professional certifications and achievements that validate my
-            expertise in frontend development
+            expertise in Fullstack development
           </p>
         </div>
 
