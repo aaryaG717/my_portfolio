@@ -5,53 +5,29 @@ import { Github, Linkedin } from 'lucide-react';
 const Projects: React.FC = () => {
   const projects = [
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-featured e-commerce website built with React and modern web technologies. Features include product catalog, shopping cart, user authentication, and payment integration.',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'MongoDB'],
-      liveDemo: '#',
-      github: '#'
+      title: 'ContaceEase - Contact Management',
+      description: 'A sleek mobile app to manage your contacts with ease - features include adding, editing, and deleting contacts, built with modern React Native tools.',
+      image: 'https://plus.unsplash.com/premium_photo-1731184060491-4af85aded16e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z2lybCUyMGNhbGxpbmclMjBpbiUyMG1vYmlsZSUyMHBob25lfGVufDB8fDB8fHww',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'React Hook Form', 'React Navigation'],
+      liveDemo: 'https://drive.google.com/file/d/1Dfws1sgRLPMXzAAy7GFc0jkiSWTNb9cx/view?usp=sharing',
+      github: 'https://github.com/aarya-ghimire/ContactEase.git'
     },
     {
-      title: 'Task Management App',
-      description: 'A responsive task management application with drag-and-drop functionality, real-time updates, and team collaboration features.',
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop',
-      technologies: ['React', 'Redux', 'Material-UI', 'Firebase'],
-      liveDemo: '#',
-      github: '#'
-    },
-    {
-      title: 'Weather Dashboard',
-      description: 'Interactive weather dashboard with location-based forecasts, beautiful data visualizations, and responsive design across all devices.',
-      image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=400&fit=crop',
-      technologies: ['JavaScript', 'Chart.js', 'CSS3', 'Weather API'],
-      liveDemo: '#',
-      github: '#'
+      title: 'Notorica - Note Management App (Team Project)',
+      description: 'A simple and elegant note-taking app that lets users create, style, and manage notes with ease - supports rich features like  clipboard access, and local date formatting.',
+      image: 'https://images.unsplash.com/photo-1599950755346-a3e58f84ca63?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dGFraW5nJTIwbm90ZSUyMGluJTIwbW9iaWxlfGVufDB8fDB8fHww',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'React Navigation', 'Async Storage', 'Nepali Date'],
+      liveDemo: 'https://drive.google.com/file/d/1DpP6QI7emFvnNnR0CKP3cRpaJrIqAo1M/view?usp=sharing',
+      github: 'https://github.com/aarya-ghimire/Notorica.git'
     },
     {
       title: 'Portfolio Website',
       description: 'A modern, responsive portfolio website showcasing projects and skills with smooth animations and dark/light theme support.',
-      image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=600&h=400&fit=crop',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-      liveDemo: '#',
-      github: '#'
+      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9ydGZvbGlvfGVufDB8fDB8fHww',
+      technologies: ['React', 'TypeScript', 'Tailwind CSS',  'Lucide Icons'],
+      liveDemo: 'https://aaryaghimire.com.np/',
+      github: 'https://github.com/aarya-ghimire/aarya-ghiimre-portfolio-showcase.git'
     },
-    {
-      title: 'Social Media Dashboard',
-      description: 'Analytics dashboard for social media management with real-time data visualization and multi-platform integration.',
-      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop',
-      technologies: ['React', 'D3.js', 'Express.js', 'PostgreSQL'],
-      liveDemo: '#',
-      github: '#'
-    },
-    {
-      title: 'Learning Platform',
-      description: 'Educational platform with course management, progress tracking, interactive quizzes, and video streaming capabilities.',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
-      technologies: ['React', 'Next.js', 'Prisma', 'Stripe API'],
-      liveDemo: '#',
-      github: '#'
-    }
   ];
 
   return (

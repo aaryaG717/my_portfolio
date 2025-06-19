@@ -14,13 +14,13 @@ const About: React.FC = () => {
   },
   {
     year: "2024",
-    title: "Real-World Projects",
-    description: "Built responsive and dynamic web applications, showcasing skills through portfolio and freelance work.",
+    title: "Full-Stack Development",
+    description: "Expanded into backend development with Django, integrated REST APIs, and worked with SQL databases.",
   },
   {
     year: "2024",
-    title: "Full-Stack Development",
-    description: "Expanded into backend development with Django, integrated REST APIs, and worked with SQL databases.",
+    title: "Real-World Projects",
+    description: "Built responsive and dynamic web/mobile applications, showcasing skills through portfolio and freelance work.",
   },
 ];
 

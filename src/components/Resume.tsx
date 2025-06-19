@@ -1,16 +1,13 @@
-
 import React from 'react';
 import { FileText } from 'lucide-react';
 
 const Resume: React.FC = () => {
   const handleDownload = () => {
-  const link = document.createElement('a');
-  link.href = '/Aarya Ghimire CV.pdf'; 
-  link.download = 'Aarya_Ghimire_CV.pdf'; 
-  link.click();
-};
-
-
+    const link = document.createElement('a');
+    link.href = '/Aarya Ghimire CV.pdf';
+    link.download = 'Aarya_Ghimire_CV.pdf';
+    link.click();
+  };
 
   return (
     <section id="resume" className="py-20 px-4 sm:px-6 lg:px-8">
@@ -35,7 +32,7 @@ const Resume: React.FC = () => {
           </button>
         </div>
 
-        {/* Resume Preview/Summary */}
+        {/* Resume Summary */}
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 text-left">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Education */}
@@ -69,7 +66,8 @@ const Resume: React.FC = () => {
               </div>
             </div>
 
-            {/* Experience */}
+            {/*  Experience Section */}
+            {/*
             <div>
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
                 <div className="w-3 h-3 bg-gradient-to-r from-green-500 to-blue-500 rounded-full mr-3"></div>
@@ -98,9 +96,11 @@ const Resume: React.FC = () => {
                 </div>
               </div>
             </div>
+            */}
           </div>
 
           {/* Key Achievements */}
+          {/*
           <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
               <div className="w-3 h-3 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full mr-3"></div>
@@ -133,6 +133,7 @@ const Resume: React.FC = () => {
               </div>
             </div>
           </div>
+          */}
         </div>
       </div>
     </section>
