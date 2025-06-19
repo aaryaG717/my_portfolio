@@ -1,21 +1,22 @@
-
-import React, { useState } from 'react';
-import { Github, Linkedin, Mail  } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import React, { useState } from "react";
+import { Github, Linkedin, Mail } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
+    name: "",
+    email: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -28,7 +29,7 @@ const Contact: React.FC = () => {
       toast({
         title: "Error",
         description: "Please fill in all fields.",
-        variant: "destructive"
+        variant: "destructive",
       });
       setIsSubmitting(false);
       return;
@@ -40,7 +41,7 @@ const Contact: React.FC = () => {
       toast({
         title: "Error",
         description: "Please enter a valid email address.",
-        variant: "destructive"
+        variant: "destructive",
       });
       setIsSubmitting(false);
       return;
@@ -48,26 +49,30 @@ const Contact: React.FC = () => {
 
     // Simulate form submission
     setTimeout(() => {
-      console.log('Form submitted:', formData);
+      console.log("Form submitted:", formData);
       toast({
         title: "Message Sent!",
-        description: "Thank you for your message. I'll get back to you soon!"
+        description: "Thank you for your message. I'll get back to you soon!",
       });
-      
-      setFormData({ name: '', email: '', message: '' });
+
+      setFormData({ name: "", email: "", message: "" });
       setIsSubmitting(false);
     }, 1500);
   };
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900/50">
+    <section
+      id="contact"
+      className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900/50"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Get In Touch
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Have a project in mind or want to collaborate? I'd love to hear from you!
+            Have a project in mind or want to collaborate? I'd love to hear from
+            you!
           </p>
         </div>
 
@@ -77,10 +82,20 @@ const Contact: React.FC = () => {
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
               Send Me a Message
             </h3>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
+
+            {/* <form onSubmit={handleSubmit} className="space-y-6"> */}
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input
+                type="hidden"
+                name="access_key"
+                value="3fe0d95c-9551-4dc1-b151-f177265c214a"
+              />
+
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                >
                   Name *
                 </label>
                 <input
@@ -95,7 +110,10 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                >
                   Email *
                 </label>
                 <input
@@ -110,7 +128,10 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                >
                   Message *
                 </label>
                 <textarea
@@ -129,7 +150,7 @@ const Contact: React.FC = () => {
                 disabled={isSubmitting}
                 className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>
@@ -141,9 +162,10 @@ const Contact: React.FC = () => {
                 Let's Connect
               </h3>
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-                I'm always open to discussing new opportunities, interesting projects, 
-                or just having a chat about web development and technology. Feel free to 
-                reach out through any of the channels below!
+                I'm always open to discussing new opportunities, interesting
+                projects, or just having a chat about web development and
+                technology. Feel free to reach out through any of the channels
+                below!
               </p>
             </div>
 
@@ -159,8 +181,12 @@ const Contact: React.FC = () => {
                   <Github className="text-white" size={24} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">GitHub</h4>
-                  <p className="text-gray-600 dark:text-gray-400">Check out my code and projects</p>
+                  <h4 className="font-semibold text-gray-900 dark:text-white">
+                    GitHub
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Check out my code and projects
+                  </p>
                 </div>
               </a>
 
@@ -174,8 +200,12 @@ const Contact: React.FC = () => {
                   <Linkedin className="text-white" size={24} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">LinkedIn</h4>
-                  <p className="text-gray-600 dark:text-gray-400">Connect with me professionally</p>
+                  <h4 className="font-semibold text-gray-900 dark:text-white">
+                    LinkedIn
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Connect with me professionally
+                  </p>
                 </div>
               </a>
 
@@ -184,11 +214,15 @@ const Contact: React.FC = () => {
                 className="flex items-center space-x-4 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group"
               >
                 <div className="p-3 bg-green-600 rounded-lg group-hover:bg-green-700 transition-colors duration-300">
-                  <Mail  className="text-white" size={24} />
+                  <Mail className="text-white" size={24} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">Email</h4>
-                  <p className="text-gray-600 dark:text-gray-400">aaryaghimire36@gmail.com</p>
+                  <h4 className="font-semibold text-gray-900 dark:text-white">
+                    Email
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    aaryaghimire36@gmail.com
+                  </p>
                 </div>
               </a>
             </div>
