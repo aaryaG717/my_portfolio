@@ -50,7 +50,7 @@ const Certificates: React.FC = () => {
       date: "2024",
       description: "",
       skills: ["AWS S3", "AWS Glue", "AWS Redshift", "ETL Pipelines", "Data Lake", "Athena", "Data Transformation", "Cloud Data Engineering"],
-      certificateUrl: "https://www.credly.com/badges/ff3f5c6a-72d6-4d3b-ab6a-154467cf3f53/print",
+      certificateUrl: "https://drive.google.com/file/d/1mvuSnmjlY5ZViLTl9BVF7PK5k42Yskfb/view?usp=sharing",
       imageUrl: "/Data Engineering.png",
     },
     {
@@ -60,7 +60,7 @@ const Certificates: React.FC = () => {
       date: "2024",
       description: "",
       skills: ["AWS Cloud Concepts", "Compute & Storage", "Networking", "Security & IAM", "Cloud Architecture", "Databases", "AWS Global Infrastructure"],
-      certificateUrl: "https://www.credly.com/badges/61245e91-6bfa-47df-9456-dd72965c518c/print",
+      certificateUrl: "https://drive.google.com/file/d/1qGbS6VYe0rx3ljHGR68_wZ59p_0Ozc5N/view?usp=sharing",
       imageUrl: "/Cloud Foundation.png",
     },
     {
@@ -70,7 +70,7 @@ const Certificates: React.FC = () => {
       date: "2024",
       description: "",
       skills: ["Machine Learning", "Supervised & Unsupervised Learning", "AWS SageMaker", "Model Evaluation", "Data Preparation", "Jupyter Notebooks", "AI/ML on AWS"],
-      certificateUrl: "https://www.credly.com/badges/1e4fc236-5137-4591-ac6c-32b5ce87cee4/print",
+      certificateUrl: "https://drive.google.com/file/d/16W1iZySahlK0AnmlJizaPiJhyh7YQN9n/view?usp=sharing",
       imageUrl: "/ML Foundation.png",
     },
     {
@@ -80,7 +80,7 @@ const Certificates: React.FC = () => {
       date: "2024",
       description: "",
       skills: ["AWS Cloud Best Practices", "Build a Solution Using Machine Learning", "Introduction to Natural Language Processing", "Machine Learning"],
-      certificateUrl: "https://www.credly.com/badges/539f4b4b-dfc7-4ccf-ba22-b7ff0befb9ae/print",
+      certificateUrl: "https://drive.google.com/file/d/1Sx83sOZrtNMTpiYf2k510lXopBa4OgBF/view?usp=sharing",
       imageUrl: "/ML for NLP.png",
     },
   ];
