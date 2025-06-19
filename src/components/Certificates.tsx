@@ -184,7 +184,7 @@ const Certificates: React.FC = () => {
           <div className="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-700 rounded-full">
             <Award
               className="text-blue-600 dark:text-blue-400 mr-2"
-              size={20}
+              size={30}
             />
             <span className="text-gray-700 dark:text-gray-300 font-medium">
               Continuously learning and expanding my skillset
