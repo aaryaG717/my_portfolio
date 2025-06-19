@@ -109,7 +109,7 @@ const Certificates: React.FC = () => {
       className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-800"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Section Header - Easy to edit */}
+        {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Certificates
@@ -129,7 +129,7 @@ const Certificates: React.FC = () => {
             >
               {/* Certificate Image */}
               {certificate.imageUrl && (
-                <div className="aspect-video w-full overflow-hidden rounded-t-lg">
+                <div className="aspect-video w-full overflow-hidden rounded-t-lg max-h-56">
                   <img
                     src={certificate.imageUrl}
                     alt={certificate.title}
@@ -138,35 +138,31 @@ const Certificates: React.FC = () => {
                 </div>
               )}
 
-              <CardHeader className="pb-4">
+              <CardHeader className="pb-1 pt-3">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
-                    <CardTitle className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white mb-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {certificate.title}
                     </CardTitle>
-                    <CardDescription className="text-gray-600 dark:text-gray-400 font-semibold">
+                    <p className="text-gray-600 dark:text-gray-400 font-medium text-sm">
                       {certificate.issuer}
-                    </CardDescription>
+                    </p>
                   </div>
-                  <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 ml-4">
-                    <Calendar size={16} className="mr-1" />
+                  <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 ml-4">
+                    <Calendar size={14} className="mr-1" />
                     {certificate.date}
                   </div>
                 </div>
               </CardHeader>
 
-              <CardContent className="pt-0">
-                <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
-                  {certificate.description}
-                </p>
-
+              <CardContent className="pt-0 pb-3">
                 {/* Skills Tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-wrap gap-1.5">
                   {certificate.skills.map((skill, index) => (
                     <Badge
                       key={index}
                       variant="secondary"
-                      className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800"
+                      className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800 text-xs px-2 py-0.5"
                     >
                       {skill}
                     </Badge>
@@ -175,12 +171,12 @@ const Certificates: React.FC = () => {
 
                 {/* Certificate Link */}
                 {certificate.certificateUrl && (
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-end mt-3">
                     <a
                       href={certificate.certificateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:shadow-lg transition-all duration-300 hover:scale-105"
+                      className="inline-flex items-center px-3 py-1.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:shadow-lg transition-all duration-300 hover:scale-105 text-sm"
                     >
                       <Award size={16} className="mr-2" />
                       View Certificate
@@ -193,7 +189,7 @@ const Certificates: React.FC = () => {
           ))}
         </div>
 
-        {/* Call to Action - Easy to edit */}
+        {/* Call to Action */}
         <div className="text-center mt-16">
           <div className="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-700 rounded-full">
             <Award

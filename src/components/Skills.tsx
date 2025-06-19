@@ -1,146 +1,72 @@
-
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
+import {
+  SiHtml5,
+  SiCss3,
+  SiJavascript,
+  SiReact,
+  SiPostman,
+  SiDjango,
+  SiGit,
+  SiPostgresql,
+  SiNodedotjs,
+} from "react-icons/si";
 
 const Skills: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const technicalSkills = [
-    { name: 'HTML/CSS', level: 95, color: 'from-orange-500 to-red-500' },
-    { name: 'JavaScript', level: 90, color: 'from-yellow-500 to-orange-500' },
-    { name: 'React.js', level: 75, color: 'from-blue-500 to-cyan-500' },
-    { name: 'TypeScript', level: 73, color: 'from-blue-600 to-blue-800' },
-    { name: 'Django', level: 70, color: 'from-teal-500 to-green-500' },
-    { name: 'Git/GitHub', level: 75, color: 'from-gray-600 to-gray-800' },
-    { name: 'SQL/Databases', level: 80, color: 'from-purple-500 to-pink-500' },
-    { name: 'Node.js', level: 60, color: 'from-green-600 to-green-800' }
-  ];
-
-  const softSkills = [
-    'Problem Solving',
-    'Team Collaboration',
-    'Communication',
-    'Time Management',
-    'Attention to Detail',
-    'Continuous Learning',
-    'Adaptability',
-    'Creative Thinking'
+    { name: "HTML5", Icon: SiHtml5, color: "text-orange-500" },
+    { name: "CSS3", Icon: SiCss3, color: "text-blue-500" },
+    { name: "JavaScript", Icon: SiJavascript, color: "text-yellow-500" },
+    { name: "React.js", Icon: SiReact, color: "text-cyan-500" },
+    { name: "Django", Icon: SiDjango, color: "text-green-600" },
+    { name: "Postman", Icon: SiPostman, color: "text-[#FF6C37]" },
+    { name: "Git/GitHub", Icon: SiGit, color: "text-[#F05033]" },
+    { name: "PostgreSQL", Icon: SiPostgresql, color: "text-indigo-600" },
+    { name: "Node.js", Icon: SiNodedotjs, color: "text-green-700" },
   ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
+      ([entry]) => entry.isIntersecting && setIsVisible(true),
       { threshold: 0.3 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    sectionRef.current && observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section id="skills" ref={sectionRef} className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            Skills & Expertise
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            A comprehensive overview of my technical abilities and soft skills
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Technical Skills */}
-          <div>
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">Technical Skills</h3>
-            <div className="space-y-6">
-              {technicalSkills.map((skill, index) => (
-                <div key={skill.name} className="group">
-                  <div className="flex justify-between mb-2">
-                    <span className="text-gray-700 dark:text-gray-300 font-medium">
-                      {skill.name}
-                    </span>
-                    <span className="text-gray-600 dark:text-gray-400 text-sm">
-                      {skill.level}%
-                    </span>
-                  </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
-                    <div
-                      className={`h-full bg-gradient-to-r ${skill.color} rounded-full transition-all duration-1000 ease-out transform ${
-                        isVisible ? 'translate-x-0' : '-translate-x-full'
-                      }`}
-                      style={{
-                        width: isVisible ? `${skill.level}%` : '0%',
-                        transitionDelay: `${index * 100}ms`
-                      }}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Soft Skills */}
-          <div>
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">Soft Skills</h3>
-            <div className="grid grid-cols-2 gap-4">
-              {softSkills.map((skill, index) => (
-                <div
-                  key={skill}
-                  className={`p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 ${
-                    isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                  }`}
-                  style={{
-                    transitionDelay: `${index * 50}ms`
-                  }}
-                >
-                  <div className="flex items-center space-x-3">
-                    <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
-                    <span className="text-gray-700 dark:text-gray-300 font-medium">
-                      {skill}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Technologies Icons */}
-        <div className="mt-16">
-  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-    Technologies I Work With
-  </h3>
-
-  <div className="flex flex-wrap justify-center gap-8">
-    {['HTML5', 'CSS3', 'JavaScript', 'Java','Python','React', 'TypeScript', 'Git', 'Django', 'Databases'].map((tech, index) => (
-      <div
-        key={tech}
-        className={`w-28 h-28 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-110 flex flex-col items-center justify-center ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-        }`}
-        style={{
-          transitionDelay: `${index * 100}ms`
-        }}
-      >
-        <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-          {tech.charAt(0)}
-        </div>
-        <p className="text-center mt-3 text-sm text-gray-600 dark:text-gray-400">
-          {tech}
+    <section
+      id="skills"
+      ref={sectionRef}
+      className="py-20 px-4 sm:px-6 lg:px-8"
+    >
+      <div className="max-w-7xl mx-auto text-center pb-4">
+        <h2 className="text-4xl md:text-5xl font-bold mb-4 leading-normal bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          Skills & Technologies
+        </h2>
+        <p className="text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
+          Technologies I work with on both frontend and backend
         </p>
-      </div>
-    ))}
-  </div>
-</div>
-
+        <div className="flex flex-wrap justify-center gap-6">
+          {technicalSkills.map((skill, index) => (
+            <div
+              key={skill.name}
+              className={`flex flex-col items-center justify-center w-28 h-28 bg-white dark:bg-gray-800 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105 ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4"
+              }`}
+              style={{ transitionDelay: `${index * 70}ms` }}
+            >
+              <skill.Icon className={`${skill.color} w-10 h-10`} />
+              <p className="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                {skill.name}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
