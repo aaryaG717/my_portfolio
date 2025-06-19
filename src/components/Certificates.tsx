@@ -1,8 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -21,24 +20,17 @@ interface Certificate {
 }
 
 const Certificates: React.FC = () => {
-  // You can easily edit these certificates - add, remove, or modify any certificate
+  const [showAll, setShowAll] = useState(false);
+
   const certificates: Certificate[] = [
     {
       id: 1,
       title: "JavaScript Workshop Certificate",
       issuer: "Code IT",
       date: "2024",
-      description:
-        "Comprehensive workshop focused on core JavaScript concepts including ES6+, DOM manipulation, asynchronous programming, and real-world problem-solving techniques.",
-      skills: [
-        "JavaScript",
-        "ES6+",
-        "DOM Manipulation",
-        "Async/Await",
-        "Problem Solving",
-      ],
-      certificateUrl:
-        "https://drive.google.com/file/d/1Kq4eZx0eWpMSicgaWkqIWFuLsW3lGHn8/view?usp=sharing",
+      description: "",
+      skills: ["JavaScript", "ES6+", "DOM Manipulation", "Async/Await", "Problem Solving"],
+      certificateUrl: "https://drive.google.com/file/d/1Kq4eZx0eWpMSicgaWkqIWFuLsW3lGHn8/view?usp=sharing",
       imageUrl: "/JS Certificate PNG.png",
     },
     {
@@ -46,18 +38,9 @@ const Certificates: React.FC = () => {
       title: "Django Certificate",
       issuer: "Udemy",
       date: "2024",
-      description:
-        "In-depth course covering Django fundamentals, including models, views, templates, authentication, REST API development, and deployment practices.",
-      skills: [
-        "Django",
-        "Python",
-        "Django REST Framework",
-        "CRUD Operations",
-        "Authentication",
-        "API Development",
-      ],
-      certificateUrl:
-        "https://drive.google.com/file/d/1KMjsi65_QBPveyjLOBI4rWGttBxwiZQo/view?usp=sharing",
+      description: "",
+      skills: ["Django", "Python", "Django REST Framework", "CRUD Operations", "Authentication", "API Development"],
+      certificateUrl: "https://drive.google.com/file/d/1KMjsi65_QBPveyjLOBI4rWGttBxwiZQo/view?usp=sharing",
       imageUrl: "/Django Certificate PNG.png",
     },
     {
@@ -65,20 +48,9 @@ const Certificates: React.FC = () => {
       title: "AWS Academy Data Engineering",
       issuer: "AWS",
       date: "2024",
-      description:
-        "Comprehensive program covering core data engineering concepts including data ingestion, storage, transformation, and analysis using AWS services such as S3, Glue, Redshift, and Athena.",
-      skills: [
-        "AWS S3",
-        "AWS Glue",
-        "AWS Redshift",
-        "ETL Pipelines",
-        "Data Lake",
-        "Athena",
-        "Data Transformation",
-        "Cloud Data Engineering",
-      ],
-      certificateUrl:
-        "https://www.credly.com/badges/ff3f5c6a-72d6-4d3b-ab6a-154467cf3f53/print",
+      description: "",
+      skills: ["AWS S3", "AWS Glue", "AWS Redshift", "ETL Pipelines", "Data Lake", "Athena", "Data Transformation", "Cloud Data Engineering"],
+      certificateUrl: "https://www.credly.com/badges/ff3f5c6a-72d6-4d3b-ab6a-154467cf3f53/print",
       imageUrl: "/Data Engineering.png",
     },
     {
@@ -86,22 +58,34 @@ const Certificates: React.FC = () => {
       title: "AWS Academy Cloud Foundations",
       issuer: "AWS",
       date: "2024",
-      description:
-        "Foundational course introducing core AWS cloud concepts including global infrastructure, cloud architecture, security, networking, compute, storage, databases, and pricing models.",
-      skills: [
-        "AWS Cloud Concepts",
-        "Compute & Storage",
-        "Networking",
-        "Security & IAM",
-        "Cloud Architecture",
-        "Databases",
-        "AWS Global Infrastructure",
-      ],
-      certificateUrl:
-        "https://www.credly.com/badges/61245e91-6bfa-47df-9456-dd72965c518c/print",
+      description: "",
+      skills: ["AWS Cloud Concepts", "Compute & Storage", "Networking", "Security & IAM", "Cloud Architecture", "Databases", "AWS Global Infrastructure"],
+      certificateUrl: "https://www.credly.com/badges/61245e91-6bfa-47df-9456-dd72965c518c/print",
       imageUrl: "/Cloud Foundation.png",
     },
+    {
+      id: 5,
+      title: "AWS Academy Machine Learning Foundations",
+      issuer: "AWS",
+      date: "2024",
+      description: "",
+      skills: ["Machine Learning", "Supervised & Unsupervised Learning", "AWS SageMaker", "Model Evaluation", "Data Preparation", "Jupyter Notebooks", "AI/ML on AWS"],
+      certificateUrl: "https://www.credly.com/badges/1e4fc236-5137-4591-ac6c-32b5ce87cee4/print",
+      imageUrl: "/ML Foundation.png",
+    },
+    {
+      id: 6,
+      title: "AWS Academy Machine Learning for Natural Language Processing",
+      issuer: "AWS",
+      date: "2024",
+      description: "",
+      skills: ["AWS Cloud Best Practices", "Build a Solution Using Machine Learning", "Introduction to Natural Language Processing", "Machine Learning"],
+      certificateUrl: "https://www.credly.com/badges/539f4b4b-dfc7-4ccf-ba22-b7ff0befb9ae/print",
+      imageUrl: "/ML for NLP.png",
+    },
   ];
+
+  const visibleCertificates = showAll ? certificates : certificates.slice(0, 4);
 
   return (
     <section
@@ -109,7 +93,6 @@ const Certificates: React.FC = () => {
       className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-800"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Certificates
@@ -120,14 +103,12 @@ const Certificates: React.FC = () => {
           </p>
         </div>
 
-        {/* Certificates Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {certificates.map((certificate) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {visibleCertificates.map((certificate) => (
             <Card
               key={certificate.id}
               className="group hover:shadow-xl transition-all duration-300 hover:scale-105 bg-white dark:bg-gray-900 border-0 shadow-lg"
             >
-              {/* Certificate Image */}
               {certificate.imageUrl && (
                 <div className="aspect-video w-full overflow-hidden rounded-t-lg max-h-56">
                   <img
@@ -137,7 +118,6 @@ const Certificates: React.FC = () => {
                   />
                 </div>
               )}
-
               <CardHeader className="pb-1 pt-3">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
@@ -156,7 +136,6 @@ const Certificates: React.FC = () => {
               </CardHeader>
 
               <CardContent className="pt-0 pb-3">
-                {/* Skills Tags */}
                 <div className="flex flex-wrap gap-1.5">
                   {certificate.skills.map((skill, index) => (
                     <Badge
@@ -169,7 +148,6 @@ const Certificates: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Certificate Link */}
                 {certificate.certificateUrl && (
                   <div className="flex items-center justify-end mt-3">
                     <a
@@ -188,6 +166,18 @@ const Certificates: React.FC = () => {
             </Card>
           ))}
         </div>
+
+        {/* See More Button */}
+        {!showAll && (
+          <div className="text-center mt-10">
+            <button
+              onClick={() => setShowAll(true)}
+              className="px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-medium hover:scale-105 transition-all duration-300"
+            >
+              See All Certificates
+            </button>
+          </div>
+        )}
 
         {/* Call to Action */}
         <div className="text-center mt-16">
