@@ -115,30 +115,32 @@ const Skills: React.FC = () => {
 
         {/* Technologies Icons */}
         <div className="mt-16">
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-            Technologies I Work With
-          </h3>
-          <div className="flex flex-wrap justify-center gap-8">
-            {['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Git', 'Django'].map((tech, index) => (
-              <div
-                key={tech}
-                className={`p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-110 ${
-                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{
-                  transitionDelay: `${index * 100}ms`
-                }}
-              >
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-                  {tech.charAt(0)}
-                </div>
-                <p className="text-center mt-2 text-sm text-gray-600 dark:text-gray-400">
-                  {tech}
-                </p>
-              </div>
-            ))}
-          </div>
+  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+    Technologies I Work With
+  </h3>
+
+  <div className="flex flex-wrap justify-center gap-8">
+    {['HTML5', 'CSS3', 'JavaScript', 'Java','Python','React', 'TypeScript', 'Git', 'Django', 'Databases'].map((tech, index) => (
+      <div
+        key={tech}
+        className={`w-28 h-28 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-110 flex flex-col items-center justify-center ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        }`}
+        style={{
+          transitionDelay: `${index * 100}ms`
+        }}
+      >
+        <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+          {tech.charAt(0)}
         </div>
+        <p className="text-center mt-3 text-sm text-gray-600 dark:text-gray-400">
+          {tech}
+        </p>
+      </div>
+    ))}
+  </div>
+</div>
+
       </div>
     </section>
   );

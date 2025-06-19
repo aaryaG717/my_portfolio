@@ -2,29 +2,27 @@ import React from "react";
 
 const About: React.FC = () => {
   const milestones = [
-    {
-      year: "2023",
-      title: "Started Frontend Journey",
-      description: "Began learning HTML, CSS, and JavaScript fundamentals",
-    },
-    {
-      year: "2023",
-      title: "React Mastery",
-      description: "Dove deep into React.js and modern JavaScript frameworks",
-    },
-    {
-      year: "2024",
-      title: "Professional Projects",
-      description:
-        "Started building real-world applications and portfolio projects",
-    },
-    {
-      year: "2024",
-      title: "Full-Stack Learning",
-      description:
-        "Expanding knowledge to include backend technologies and databases",
-    },
-  ];
+  {
+    year: "2023",
+    title: "Frontend Foundations",
+    description: "Began web development journey by learning HTML, CSS, and core JavaScript concepts.",
+  },
+  {
+    year: "2023",
+    title: "React Ecosystem",
+    description: "Dived into React.js and explored component-driven architecture, hooks, and state management.",
+  },
+  {
+    year: "2024",
+    title: "Real-World Projects",
+    description: "Built responsive and dynamic web applications, showcasing skills through portfolio and freelance work.",
+  },
+  {
+    year: "2024",
+    title: "Full-Stack Development",
+    description: "Expanded into backend development with Django, integrated REST APIs, and worked with SQL databases.",
+  },
+];
 
   return (
     <section
@@ -45,24 +43,7 @@ const About: React.FC = () => {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Bio Section */}
           <div className="space-y-6">
-            <div className="prose prose-lg dark:prose-invert">
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                Hello! I'm Aarya - a passionate Full-Stack Developer with a keen
-                eye for detail and a strong focus on crafting seamless user
-                experiences across both frontend and backend. My journey into
-                development began with a curiosity about how websites and
-                applications work. Over time, that curiosity evolved into a deep
-                passion for building responsive, scalable, and accessible web
-                and mobile applications. I take pride in transforming ideas into
-                complete, elegant solutions-from intuitive interfaces to robust
-                backend systems.
-              </p>
-
-
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                My goal is to bridge the gap between design and development-creating digital experiences that are not only visually appealing but also performant, scalable, and user-friendly across web and mobile platforms.
-              </p>
-            </div>
+            
           </div>
 
           {/* Timeline Section */}

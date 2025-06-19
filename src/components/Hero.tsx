@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
               <div className="w-40 h-40 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 p-1">
                 <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center">
                   <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+                    src="/MyPic.jpg"
                     alt="Aarya Ghiimre"
                     className="w-full h-full rounded-full object-cover"
                   />
