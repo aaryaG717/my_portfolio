@@ -5,7 +5,7 @@ import { Github, Linkedin } from 'lucide-react';
 const Projects: React.FC = () => {
   const projects = [
     {
-      title: 'ContaceEase - Contact Management',
+      title: 'ContactEase - Contact Management',
       description: 'A sleek mobile app to manage your contacts with ease - features include adding, editing, and deleting contacts, built with modern React Native tools.',
       image: 'https://plus.unsplash.com/premium_photo-1731184060491-4af85aded16e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z2lybCUyMGNhbGxpbmclMjBpbiUyMG1vYmlsZSUyMHBob25lfGVufDB8fDB8fHww',
       technologies: ['React Native', 'Expo', 'TypeScript', 'React Hook Form', 'React Navigation'],

@@ -46,7 +46,7 @@ const Resume: React.FC = () => {
                   <h4 className="font-semibold text-gray-900 dark:text-white">
                     BSc (Hons) Computing
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-400">London Metropolitian University</p>
+                  <p className="text-gray-600 dark:text-gray-400">Itahari International College</p>
                   <p className="text-sm text-gray-500 dark:text-gray-500">2023 - Present</p>
                 </div>
                 <div className="border-l-4 border-purple-500 pl-4">

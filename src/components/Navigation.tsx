@@ -50,7 +50,6 @@ const Navigation: React.FC<NavigationProps> = ({ isDarkMode, toggleTheme }) => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-all duration-300 rounded-b-2xl shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          
           {/* Logo */}
           <div className="flex-shrink-0">
             <button onClick={() => scrollToSection("home")}>
@@ -83,13 +82,36 @@ const Navigation: React.FC<NavigationProps> = ({ isDarkMode, toggleTheme }) => {
           </div>
 
           {/* Theme Toggle & Mobile Menu */}
-          <div className="flex items-center space-x-3">
-            <button
+          <div className="flex items-center space-x-3 relative">
+            {/* SLIDING TOGGLE SWITCH */}
+            <div
               onClick={toggleTheme}
-              className="p-2 rounded-xl text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+              className={`relative w-16 h-9 rounded-full cursor-pointer border-2 flex items-center px-1 transition-colors duration-300
+                ${
+                  isDarkMode
+                    ? "bg-gray-700 border-gray-600"
+                    : "bg-slate-200 border-slate-300"
+                }`}
             >
-              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
+              {/* Sliding Thumb with Icon */}
+              <div
+                className={`absolute top-0.5 transform transition-all duration-300
+                  ${isDarkMode ? "left-1" : "left-8"}`}
+              >
+                <div
+                  className={`w-7 h-7 rounded-full flex items-center justify-center shadow-md
+                    ${
+                      isDarkMode
+                        ? "bg-gray-800 text-white"
+                        : "bg-white text-slate-600"
+                    }`}
+                >
+                  {isDarkMode ? <Moon size={18} /> : <Sun size={18} />}
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile menu button */}
             <div className="md:hidden">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
