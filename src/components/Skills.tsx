@@ -11,6 +11,8 @@ import {
   SiNodedotjs,
 } from "react-icons/si";
 
+import { FaJava } from "react-icons/fa";
+
 const Skills: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -20,11 +22,12 @@ const Skills: React.FC = () => {
     { name: "CSS3", Icon: SiCss3, color: "text-blue-500" },
     { name: "JavaScript", Icon: SiJavascript, color: "text-yellow-500" },
     { name: "React.js", Icon: SiReact, color: "text-cyan-500" },
+    { name: "Node.js", Icon: SiNodedotjs, color: "text-green-700" },
     { name: "Django", Icon: SiDjango, color: "text-green-600" },
+    { name: "Java", Icon: FaJava, color: "text-red-600" },
     { name: "Postman", Icon: SiPostman, color: "text-[#FF6C37]" },
     { name: "Git/GitHub", Icon: SiGit, color: "text-[#F05033]" },
     { name: "PostgreSQL", Icon: SiPostgresql, color: "text-indigo-600" },
-    { name: "Node.js", Icon: SiNodedotjs, color: "text-green-700" },
   ];
 
   useEffect(() => {
