@@ -107,7 +107,7 @@ const Hero: React.FC = () => {
 
           <div className="flex justify-center space-x-6 animate-fade-in animation-delay-800">
             <a
-              href="https://github.com/aarya-ghimire"
+              href="https://github.com/aaryaG717"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"

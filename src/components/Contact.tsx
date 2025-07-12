@@ -192,7 +192,7 @@ const Contact: React.FC = () => {
             </div>
 
             <div className="space-y-6">
-              <a href="https://github.com/aarya-ghimire" target="_blank" className="flex items-center space-x-4 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition">
+              <a href="https://github.com/aaryaG717" target="_blank" className="flex items-center space-x-4 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition">
                 <div className="p-3 bg-gray-900 dark:bg-gray-700 rounded-lg">
                   <Github className="text-white" size={24} />
                 </div>

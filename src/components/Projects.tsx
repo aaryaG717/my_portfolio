@@ -10,7 +10,7 @@ const Projects: React.FC = () => {
       image: 'https://plus.unsplash.com/premium_photo-1731184060491-4af85aded16e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z2lybCUyMGNhbGxpbmclMjBpbiUyMG1vYmlsZSUyMHBob25lfGVufDB8fDB8fHww',
       technologies: ['React Native', 'Expo', 'TypeScript', 'React Hook Form', 'React Navigation'],
       liveDemo: 'https://drive.google.com/file/d/1Dfws1sgRLPMXzAAy7GFc0jkiSWTNb9cx/view?usp=sharing',
-      github: 'https://github.com/aarya-ghimire/ContactEase.git'
+      github: 'https://github.com/aaryaG717/ContactEase.git'
     },
     {
       title: 'Notorica - Note Management App (Team Project)',
@@ -18,7 +18,7 @@ const Projects: React.FC = () => {
       image: 'https://images.unsplash.com/photo-1599950755346-a3e58f84ca63?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dGFraW5nJTIwbm90ZSUyMGluJTIwbW9iaWxlfGVufDB8fDB8fHww',
       technologies: ['React Native', 'Expo', 'TypeScript', 'React Navigation', 'Async Storage', 'Nepali Date'],
       liveDemo: 'https://drive.google.com/file/d/1DpP6QI7emFvnNnR0CKP3cRpaJrIqAo1M/view?usp=sharing',
-      github: 'https://github.com/aarya-ghimire/Notorica.git'
+      github: 'https://github.com/aaryaG717/Notorica.git'
     },
     {
       title: 'Portfolio Website',
@@ -26,7 +26,7 @@ const Projects: React.FC = () => {
       image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9ydGZvbGlvfGVufDB8fDB8fHww',
       technologies: ['React', 'TypeScript', 'Tailwind CSS',  'Lucide Icons'],
       liveDemo: 'https://aaryaghimire.com.np/',
-      github: 'https://github.com/aarya-ghimire/aarya-ghiimre-portfolio-showcase.git'
+      github: 'https://github.com/aaryaG717/aarya-ghiimre-portfolio-showcase.git'
     },
   ];
 
@@ -127,7 +127,7 @@ const Projects: React.FC = () => {
         {/* View More Button */}
         <div className="text-center mt-12">
           <a
-            href="https://github.com/aarya-ghimire"
+            href="https://github.com/aaryaG717"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-8 py-4 border-2 border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition-all duration-300"
