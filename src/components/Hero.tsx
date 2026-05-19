@@ -200,7 +200,7 @@ const Hero: React.FC = () => {
             }}
           >
             <img
-              src="MyPic.jpg"
+              src="myimg.jpeg"
               alt="Aarya Ghimire"
               style={{
                 width: '100%',
