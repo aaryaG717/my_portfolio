@@ -9,18 +9,13 @@ const Hero: React.FC = () => {
 
   useEffect(() => {
     let timeout: NodeJS.Timeout;
-
     if (typing) {
       if (displayedText.length < names[currentIndex].length) {
         timeout = setTimeout(() => {
-          setDisplayedText(
-            names[currentIndex].slice(0, displayedText.length + 1)
-          );
+          setDisplayedText(names[currentIndex].slice(0, displayedText.length + 1));
         }, 100);
       } else {
-        timeout = setTimeout(() => {
-          setTyping(false);
-        }, 2000);
+        timeout = setTimeout(() => setTyping(false), 2500);
       }
     } else {
       if (displayedText.length > 0) {
@@ -32,99 +27,198 @@ const Hero: React.FC = () => {
         setCurrentIndex((prev) => (prev + 1) % names.length);
       }
     }
-
     return () => clearTimeout(timeout);
   }, [displayedText, typing]);
 
-  const scrollToProjects = () => {
-    const element = document.getElementById("projects");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const scrollToContact = () => {
-    const element = document.getElementById("contact");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-32"
+      className="min-h-screen flex flex-col justify-center px-6 md:px-8 lg:px-12 pt-16 texture-lines"
+      style={{ maxWidth: '100%', overflow: 'hidden' }}
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center">
-          {/* Profile Picture */}
-          <div className="mb-8 flex justify-center">
-            <div className="relative w-40 h-40">
-              <div className="absolute inset-0 rounded-full p-1 bg-gradient-to-r from-blue-500 to-purple-600">
-                <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="MyPic.jpg"
-                    alt="Aarya Ghimire"
-                    className="w-full h-full object-cover rounded-full"
-                  />
-                </div>
-              </div>
-              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white dark:border-gray-900 flex items-center justify-center">
-                <div className="w-2.5 h-2.5 bg-white rounded-full animate-pulse"></div>
-              </div>
+      <div className="max-w-6xl mx-auto w-full py-24 md:py-32">
+
+        {/* Top rule with square accent */}
+        <div className="flex items-center gap-4 mb-16">
+          <div style={{ width: '80px', height: '8px', background: '#000' }} />
+          <div style={{ width: '16px', height: '16px', border: '2px solid #000' }} />
+        </div>
+
+        {/* Main content grid */}
+        <div className="grid lg:grid-cols-[1fr_auto] gap-16 items-start">
+
+          {/* Left — Text content */}
+          <div>
+            {/* Mono label */}
+            <p
+              className="mb-6 text-xs tracking-widest uppercase"
+              style={{ fontFamily: 'var(--font-mono)', color: '#525252' }}
+            >
+              Fullstack Developer
+            </p>
+
+            {/* Oversized display name */}
+            <h1
+              className="mb-8 leading-none tracking-tighter"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(2.8rem, 6.5vw, 7rem)',
+                letterSpacing: '-0.04em',
+                lineHeight: '1',
+              }}
+            >
+              {displayedText}
+              <span
+                className="inline-block"
+                style={{
+                  width: '3px',
+                  height: '0.85em',
+                  background: '#000',
+                  marginLeft: '4px',
+                  verticalAlign: 'middle',
+                  animation: 'blink 1s step-end infinite',
+                }}
+              />
+            </h1>
+
+            {/* Bio line */}
+            <p
+              className="mb-12 max-w-xl"
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: '1.125rem',
+                lineHeight: '1.625',
+                color: '#525252',
+              }}
+            >
+              Turning ideas into responsive, functional, and scalable web &amp; mobile
+              applications - frontend to backend.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 mb-12">
+              <button
+                onClick={() => scrollToSection("projects")}
+                className="btn-primary"
+              >
+                View Projects →
+              </button>
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="btn-outline"
+              >
+                Contact Me
+              </button>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-6">
+              <a
+                href="https://github.com/aaryaG717"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-xs tracking-widest uppercase transition-colors duration-100 hover:opacity-60"
+                style={{ fontFamily: 'var(--font-mono)', color: '#000' }}
+                aria-label="GitHub profile"
+              >
+                <Github size={18} strokeWidth={1.5} />
+                <span>GitHub</span>
+              </a>
+              <div style={{ width: '1px', height: '20px', background: '#E5E5E5' }} />
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-xs tracking-widest uppercase transition-colors duration-100 hover:opacity-60"
+                style={{ fontFamily: 'var(--font-mono)', color: '#000' }}
+                aria-label="LinkedIn profile"
+              >
+                <Linkedin size={18} strokeWidth={1.5} />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </div>
 
-          {/* Typing Name Animation */}
-          <h1 className="w-full max-w-4xl mx-auto break-words text-center font-bold mb-4 text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text animate-fade-in text-[clamp(2rem,6vw,4rem)]">
-            {displayedText}
-            <span className="border-r-2 border-blue-600 ml-1 animate-pulse"></span>
-          </h1>
-
-          <h2 className="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 mb-6 animate-fade-in animation-delay-200">
-            Fullstack Developer
-          </h2>
-
-          <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed animate-fade-in animation-delay-400">
-            Turning ideas into responsive, functional, and scalable web/mobile
-            applications – frontend to backend.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-fade-in animation-delay-600">
-            <button
-              onClick={scrollToProjects}
-              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300"
+          {/* Right — Profile photo */}
+          <div className="hidden lg:block">
+            <div
+              style={{
+                width: '280px',
+                height: '340px',
+                border: '2px solid #000',
+                overflow: 'hidden',
+                position: 'relative',
+                flexShrink: 0,
+              }}
             >
-              View Projects
-            </button>
-            <button
-              onClick={scrollToContact}
-              className="px-8 py-4 border-2 border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition-all duration-300"
+              <img
+                src="myimg.jpeg"
+                alt="Aarya Ghimire"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                  filter: 'grayscale(0.2) contrast(1.05)',
+                }}
+              />
+              {/* Corner decoration */}
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: '12px',
+                  right: '12px',
+                  width: '32px',
+                  height: '32px',
+                  border: '2px solid #fff',
+                  background: 'transparent',
+                }}
+              />
+            </div>
+            {/* Caption below photo */}
+            <p
+              className="mt-3 text-xs tracking-widest"
+              style={{ fontFamily: 'var(--font-mono)', color: '#525252' }}
             >
-              Contact Me
-            </button>
+              Based in Nepal · Available globally
+            </p>
           </div>
+        </div>
 
-          <div className="flex justify-center space-x-6 animate-fade-in animation-delay-800">
-            <a
-              href="https://github.com/aaryaG717"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
-            >
-              <Github size={24} />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
-            >
-              <Linkedin size={24} />
-            </a>
+        {/* Mobile profile photo */}
+        <div className="lg:hidden mt-12 flex justify-center">
+          <div
+            style={{
+              width: '200px',
+              height: '240px',
+              border: '2px solid #000',
+              overflow: 'hidden',
+            }}
+          >
+            <img
+              src="MyPic.jpg"
+              alt="Aarya Ghimire"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'grayscale(0.2) contrast(1.05)',
+              }}
+            />
           </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+      `}</style>
     </section>
   );
 };

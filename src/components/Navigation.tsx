@@ -1,30 +1,26 @@
 import React, { useState, useEffect } from "react";
-import { Sun, Moon, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
-interface NavigationProps {
-  isDarkMode: boolean;
-  toggleTheme: () => void;
-}
-
-const Navigation: React.FC<NavigationProps> = ({ isDarkMode, toggleTheme }) => {
+const Navigation: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
 
   const navItems = [
     { id: "home", label: "Home" },
     { id: "about", label: "About" },
     { id: "skills", label: "Skills" },
     { id: "projects", label: "Projects" },
-    { id: "certificates", label: "Certificates" },
+    { id: "certificates", label: "Certs" },
     { id: "resume", label: "Resume" },
     { id: "contact", label: "Contact" },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
       const sections = navItems.map((item) => document.getElementById(item.id));
       const scrollPosition = window.scrollY + 100;
-
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
         if (section && section.offsetTop <= scrollPosition) {
@@ -33,108 +29,87 @@ const Navigation: React.FC<NavigationProps> = ({ isDarkMode, toggleTheme }) => {
         }
       }
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    if (element) element.scrollIntoView({ behavior: "smooth" });
     setIsMenuOpen(false);
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-all duration-300 rounded-b-2xl shadow-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 bg-white"
+      style={{ borderBottom: scrolled ? '4px solid #000' : '1px solid #E5E5E5' }}
+    >
+      <div className="max-w-6xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <button onClick={() => scrollToSection("home")}>
-              <img
-                src="Sign.png"
-                alt="Signature Logo"
-                className="h-14 w-auto p-1 rounded-2xl 
-                  dark:bg-white/5 dark:ring-2 dark:ring-purple-400/30 
-                  hover:ring-purple-400/50 dark:shadow-md 
-                  transition-transform duration-300 hover:scale-110"
-              />
-            </button>
-          </div>
+
+          {/* Logo — signature image, sharp */}
+          <button
+            onClick={() => scrollToSection("home")}
+            className="flex items-center focus-visible:outline-none"
+            style={{ outline: 'none' }}
+            aria-label="Go to top"
+          >
+            <img
+              src="Sign.png"
+              alt="Aarya Ghimire"
+              className="h-10 w-auto grayscale"
+              style={{ filter: 'grayscale(1) contrast(1.2)' }}
+            />
+          </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
-                  activeSection === item.id
-                    ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20"
-                    : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800/40"
-                }`}
+                className="relative text-xs font-jetbrains tracking-widest uppercase transition-colors duration-100"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  color: activeSection === item.id ? '#000' : '#525252',
+                  borderBottom: activeSection === item.id ? '2px solid #000' : '2px solid transparent',
+                  paddingBottom: '2px',
+                }}
               >
                 {item.label}
               </button>
             ))}
           </div>
 
-          {/* Theme Toggle & Mobile Menu */}
-          <div className="flex items-center space-x-3 relative">
-            {/* SLIDING TOGGLE SWITCH */}
-            <div
-              onClick={toggleTheme}
-              className={`relative w-16 h-9 rounded-full cursor-pointer border-2 flex items-center px-1 transition-colors duration-300
-                ${
-                  isDarkMode
-                    ? "bg-gray-700 border-gray-600"
-                    : "bg-slate-200 border-slate-300"
-                }`}
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="p-2 border border-black transition-colors duration-100 hover:bg-black hover:text-white"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
-              {/* Sliding Thumb with Icon */}
-              <div
-                className={`absolute top-0.5 transform transition-all duration-300
-                  ${isDarkMode ? "left-1" : "left-8"}`}
-              >
-                <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center shadow-md
-                    ${
-                      isDarkMode
-                        ? "bg-gray-800 text-white"
-                        : "bg-white text-slate-600"
-                    }`}
-                >
-                  {isDarkMode ? <Moon size={18} /> : <Sun size={18} />}
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile menu button */}
-            <div className="md:hidden">
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="p-2 rounded-xl text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition duration-200"
-              >
-                {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
+              {isMenuOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+            </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden mt-2 rounded-2xl bg-white/90 dark:bg-gray-950/90 border border-gray-200 dark:border-gray-800 shadow-md p-4">
+          <div
+            className="md:hidden border-t border-black bg-white"
+            style={{ marginLeft: '-1.5rem', marginRight: '-1.5rem', padding: '0 1.5rem' }}
+          >
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`block w-full text-left px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
-                  activeSection === item.id
-                    ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20"
-                    : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+                className="block w-full text-left py-4 text-xs tracking-widest uppercase transition-colors duration-100"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  borderBottom: '1px solid #E5E5E5',
+                  color: activeSection === item.id ? '#000' : '#525252',
+                  fontWeight: activeSection === item.id ? '600' : '400',
+                }}
               >
                 {item.label}
               </button>

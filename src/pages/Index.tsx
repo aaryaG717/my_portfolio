@@ -11,42 +11,23 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
 const Index = () => {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  useEffect(() => {
-    // Load theme preference from localStorage or default to dark mode
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      setIsDarkMode(savedTheme === 'dark');
-    }
-  }, []);
-
-  useEffect(() => {
-    // Apply theme to document
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    
-    // Save theme preference
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-  }, [isDarkMode]);
-
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-  };
-
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <Navigation isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
-      <main>
+    <div className="min-h-screen bg-white text-black">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <Navigation />
+      <main id="main-content">
         <Hero />
+        <hr className="section-rule" />
         <About />
+        <hr className="section-rule" />
         <Skills />
+        <hr className="section-rule" />
         <Projects />
+        <hr className="section-rule" />
         <Certificates />
+        <hr className="section-rule" />
         <Resume />
+        <hr className="section-rule" />
         <Contact />
       </main>
       <Footer />
