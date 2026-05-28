@@ -2,37 +2,61 @@ import React, { useState } from 'react';
 import { Github, ExternalLink } from 'lucide-react';
 
 const Projects: React.FC = () => {
-  const projects = [
-    {
-      number: '01',
-      title: 'ContactEase',
-      subtitle: 'Contact Management App',
-      description: 'A sleek mobile app to manage your contacts with ease — features include adding, editing, and deleting contacts, built with modern React Native tools.',
-      image: 'https://plus.unsplash.com/premium_photo-1731184060491-4af85aded16e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z2lybCUyMGNhbGxpbmclMjBpbiUyMG1vYmlsZSUyMHBob25lfGVufDB8fDB8fHww',
-      technologies: ['React Native', 'Expo', 'TypeScript', 'React Hook Form', 'React Navigation'],
-      liveDemo: 'https://drive.google.com/file/d/1Dfws1sgRLPMXzAAy7GFc0jkiSWTNb9cx/view?usp=sharing',
-      github: 'https://github.com/aaryaG717/ContactEase.git',
-    },
-    {
-      number: '02',
-      title: 'Notorica',
-      subtitle: 'Note Management App — Team Project',
-      description: 'A simple and elegant note-taking app that lets users create, style, and manage notes with ease — supports rich features like clipboard access and local date formatting.',
-      image: 'https://images.unsplash.com/photo-1599950755346-a3e58f84ca63?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dGFraW5nJTIwbm90ZSUyMGluJTIwbW9iaWxlfGVufDB8fDB8fHww',
-      technologies: ['React Native', 'Expo', 'TypeScript', 'React Navigation', 'Async Storage', 'Nepali Date'],
-      liveDemo: 'https://drive.google.com/file/d/1DpP6QI7emFvnNnR0CKP3cRpaJrIqAo1M/view?usp=sharing',
-      github: 'https://github.com/aaryaG717/Notorica.git',
-    },
-    {
-      number: '03',
-      title: 'Portfolio',
-      subtitle: 'Personal Portfolio Website',
-      description: 'A modern, responsive portfolio website showcasing projects and skills with smooth animations and editorial design.',
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9ydGZvbGlvfGVufDB8fDB8fHww',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Lucide Icons'],
-      liveDemo: 'https://aaryaghimire.com.np/',
-      github: 'https://github.com/aaryaG717/aarya-ghiimre-portfolio-showcase.git',
-    },
+const projects = [
+  {
+    number: '01',
+    title: 'NepWears',
+    subtitle: 'Multi-Vendor E-commerce Platform',
+    description: 'A full-featured multi-vendor e-commerce platform built with the MERN stack and Next.js — includes secure authentication, vendor management, product listings, shopping cart functionality, and seamless Khalti payment integration for online transactions.',
+    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    technologies: ['Next.js', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Khalti Payment Gateway', 'Tailwind CSS'],
+    liveDemo: 'https://nepwears.vercel.app/',
+    github: 'https://github.com/aaryaG717/NepWears.git',
+  },
+
+  {
+    number: '02',
+    title: 'HamroTurf',
+    subtitle: 'Futsal Slot Booking Mobile App',
+    description: 'A modern futsal slot booking mobile application built using the MERN stack with React Native — allows users to book turf slots, receive push notifications, and participate in a unique challenge system where players can create and accept match challenges.',
+    image: 'https://plus.unsplash.com/premium_photo-1779636968974-213b6243fa52?q=80&w=1175&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    technologies: ['React Native', 'Node.js', 'Express.js', 'MongoDB', 'Push Notifications', 'JWT Authentication'],
+    liveDemo: '',
+    github: 'https://github.com/aaryaG717/aaryaghimire-HamroTurf.git',
+  },
+
+  {
+    number: '03',
+    title: 'ContactEase',
+    subtitle: 'Contact Management App',
+    description: 'A sleek mobile app to manage your contacts with ease — features include adding, editing, and deleting contacts, built with modern React Native tools.',
+    image: 'https://plus.unsplash.com/premium_photo-1731184060491-4af85aded16e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z2lybCUyMGNhbGxpbmclMjBpbiUyMG1vYmlsZSUyMHBob25lfGVufDB8fDB8fHww',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'React Hook Form', 'React Navigation'],
+    liveDemo: 'https://drive.google.com/file/d/1Dfws1sgRLPMXzAAy7GFc0jkiSWTNb9cx/view?usp=sharing',
+    github: 'https://github.com/aaryaG717/ContactEase.git',
+  },
+
+  {
+    number: '04',
+    title: 'Notorica',
+    subtitle: 'Note Management App — Team Project',
+    description: 'A simple and elegant note-taking app that lets users create, style, and manage notes with ease — supports rich features like clipboard access and local date formatting.',
+    image: 'https://images.unsplash.com/photo-1599950755346-a3e58f84ca63?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dGFraW5nJTIwbm90ZSUyMGluJTIwbW9iaWxlfGVufDB8fDB8fHww',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'React Navigation', 'Async Storage', 'Nepali Date'],
+    liveDemo: 'https://drive.google.com/file/d/1DpP6QI7emFvnNnR0CKP3cRpaJrIqAo1M/view?usp=sharing',
+    github: 'https://github.com/aaryaG717/Notorica.git',
+  },
+
+  {
+    number: '05',
+    title: 'Portfolio',
+    subtitle: 'Personal Portfolio Website',
+    description: 'A modern, responsive portfolio website showcasing projects and skills with smooth animations and editorial design.',
+    image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9ydGZvbGlvfGVufDB8fDB8fHww',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Lucide Icons'],
+    liveDemo: 'https://aaryaghimire.com.np/',
+    github: 'https://github.com/aaryaG717/aarya-ghiimre-portfolio-showcase.git',
+  },
   ];
 
   return (
