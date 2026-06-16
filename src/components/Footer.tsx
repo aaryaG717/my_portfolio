@@ -1,12 +1,12 @@
 import React from "react";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Instagram, Mail } from "lucide-react";
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   const socials = [
     { href: "https://github.com/aaryaG717", Icon: Github, label: "GitHub" },
-    { href: "https://linkedin.com", Icon: Linkedin, label: "LinkedIn" },
+    { href: "https://www.instagram.com/_aarya717_/", Icon: Instagram, label: "Instagram" },
     { href: "mailto:aaryaghimire36@gmail.com", Icon: Mail, label: "Email" },
   ];
 
